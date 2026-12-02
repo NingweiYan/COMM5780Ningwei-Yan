@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Me | Ningwei Yan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            border-bottom: 1px solid #333333;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #999999;
+        }
+
+        /* About Me Section */
+        .about-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 90px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 100px 8%;
+        }
+
+        /* Photo on the left */
+        .photo-container {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #333333;
+        }
+
+        /* Text on the right */
+        .about-content {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .section-label {
+            font-size: 15px;
+            letter-spacing: 4px;
+            color: #aaaaaa;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 35px;
+        }
+
+        h1 span {
+            font-weight: bold;
+        }
+
+        .intro {
+            font-size: 22px;
+            line-height: 1.9;
+            color: #dddddd;
+            margin-bottom: 25px;
+        }
+
+        .interests {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #aaaaaa;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ffffff;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .back-link:hover {
+            color: #aaaaaa;
+            border-color: #aaaaaa;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333333;
+            color: #888888;
+            font-size: 14px;
+        }
+
+        /* Mobile layout */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 25px;
+                padding: 25px 5%;
+            }
+
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 16px;
+            }
+
+            .about-section {
+                flex-direction: column;
+                gap: 40px;
+                padding: 50px 8%;
+            }
+
+            .photo-container {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .photo-container img {
+                height: auto;
+                max-height: 550px;
+            }
+
+            .about-content {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 44px;
+            }
+
+            .intro {
+                font-size: 19px;
+            }
+
+            .interests {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">MY JOURNAL</div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="reflections.html">Reflections</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Me -->
+    <main class="about-section">
+
+        <!-- My Photo -->
+        <div class="photo-container">
+            <img src="about-me.jpg" alt="Ningwei Yan">
+        </div>
+
+        <!-- My Introduction -->
+        <div class="about-content">
+
+            <p class="section-label">GET TO KNOW ME</p>
+
+            <h1>
+                Hello,<br>
+                I'm <span>Ningwei Yan.</span>
+            </h1>
+
+            <p class="intro">
+                My name is Ningwei Yan, and I am a postgraduate
+                student studying Digital Media at the University
+                of Leeds. I am originally from China and enjoy
+                exploring creativity and discovering new perspectives.
+            </p>
+
+            <p class="interests">
+                In my free time, I enjoy drawing and exploring
+                new things, from discovering different cities
+                and cultures to trying delicious food.
+            </p>
+
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Ningwei Yan
+    </footer>
+
+</body>
+</html>
