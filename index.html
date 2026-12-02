@@ -3,21 +3,324 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My First Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reflection Diary</title>
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background-color: #f0f4ff;
-            text-align: center;
-            padding: 50px;
+            background-color: #f8f7f4;
+            color: #333;
+            line-height: 1.8;
         }
-        h1 {
-            color: #3366cc;
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        nav h2 {
+            color: #5b6d5b;
+            font-size: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #8a9b83;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background-color: #e8ede5;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #435543;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #606b60;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .hero button {
+            margin-top: 30px;
+            padding: 12px 28px;
+            background-color: #5b6d5b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .hero button:hover {
+            background-color: #435543;
+        }
+
+        /* Main content */
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #435543;
+            font-size: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h3 {
+            color: #5b6d5b;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #666;
+        }
+
+        .quote {
+            background-color: #e8ede5;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 50px 0;
+            font-style: italic;
+            color: #435543;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #435543;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Mobile layout */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .card {
+                padding: 22px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <h1>Welcome to My Website!</h1>
-    <p>This is my first website.</p>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>My Reflection Diary</h2>
+
+        <div>
+            <a href="#about">About</a>
+            <a href="#learning">Learning</a>
+            <a href="#reflection">Reflection</a>
+            <a href="#future">Future</a>
+        </div>
+    </nav>
+
+    <!-- Homepage -->
+    <section class="hero">
+        <h1>My Learning Journey</h1>
+
+        <p>
+            Welcome to my personal reflection website.
+            This is a space where I document my learning,
+            experiences and personal growth.
+        </p>
+
+        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            Explore My Reflection
+        </button>
+    </section>
+
+    <!-- About -->
+    <section class="container" id="about">
+        <h2 class="section-title">About This Reflection</h2>
+
+        <div class="card">
+            <h3>My Learning Experience</h3>
+
+            <p>
+                This website is created as part of my COMM5780
+                coursework. It provides an opportunity for me
+                to reflect on what I have learned during the
+                workshop and how the experience has influenced
+                my understanding of digital media and
+                communication.
+            </p>
+
+            <p>
+                Through this reflection, I hope to identify
+                my strengths, recognise areas for improvement,
+                and think about how I can apply my learning
+                in the future.
+            </p>
+        </div>
+    </section>
+
+    <!-- Learning -->
+    <section class="container" id="learning">
+        <h2 class="section-title">What I Learned</h2>
+
+        <div class="card">
+            <h3>New Knowledge and Skills</h3>
+
+            <p>
+                During this workshop, I learned about
+                [write what you learned in this lesson].
+                One important thing I discovered was
+                [describe an important idea or skill].
+            </p>
+
+            <p>
+                This experience helped me develop a better
+                understanding of the subject and encouraged
+                me to explore new ideas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>My Most Valuable Learning</h3>
+
+            <p>
+                The most valuable part of this workshop
+                was [describe your most meaningful learning
+                experience].
+                
+                I found this particularly interesting because
+                [explain why it was meaningful to you].
+            </p>
+        </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="container" id="reflection">
+        <h2 class="section-title">My Reflection</h2>
+
+        <div class="card">
+            <h3>Challenges and Difficulties</h3>
+
+            <p>
+                During the learning process, I encountered
+                some challenges, especially
+                [describe a difficulty you experienced].
+                
+                At first, I found it difficult because
+                [explain why].
+            </p>
+
+            <p>
+                However, I tried to overcome this challenge
+                by [describe what you did].
+                
+                This experience taught me the importance
+                of patience, practice and independent learning.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>What I Would Do Differently</h3>
+
+            <p>
+                Looking back on this workshop, I think I could
+                improve my learning by
+                [describe what you would change].
+                
+                In the future, I would like to spend more time
+                practising and asking questions when I need help.
+            </p>
+        </div>
+    </section>
+
+    <!-- Future -->
+    <section class="container" id="future">
+        <h2 class="section-title">My Future Goals</h2>
+
+        <div class="card">
+            <h3>Moving Forward</h3>
+
+            <p>
+                After this workshop, I hope to continue
+                developing my knowledge and skills in
+                [write your future learning goal].
+                
+                I would also like to apply what I have learned
+                to future projects and academic work.
+            </p>
+
+            <p>
+                This reflection has reminded me that learning
+                is an ongoing process. Every new experience
+                provides an opportunity to grow and improve.
+            </p>
+        </div>
+
+        <div class="quote">
+            "Learning is a journey of continuous reflection
+            and personal growth."
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>My Reflection Diary | COMM5780</p>
+        <p>Created by Ningwei Yan</p>
+    </footer>
+
 </body>
 </html>
