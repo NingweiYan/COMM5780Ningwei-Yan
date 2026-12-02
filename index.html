@@ -1,18 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Personal Reflection Journal</title>
+    <title>My Reflection Journal</title>
 
     <style>
+        /* Basic settings */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -24,146 +28,152 @@
 
         /* Navigation */
         nav {
+            width: 100%;
+            padding: 35px 8%;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
-            padding: 28px 8%;
-            border-bottom: 1px solid #292929;
+            border-bottom: 1px solid #252525;
         }
 
-        .logo {
-            font-size: 16px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: #aaaaaa;
+        nav a {
+            color: #bdbdbd;
             text-decoration: none;
-            font-size: 14px;
+            margin-left: 40px;
+            font-size: 18px;
             transition: color 0.3s;
         }
 
-        .nav-links a:hover {
+        nav a:hover {
             color: #ffffff;
         }
 
-        /* Homepage */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 100px 8%;
-        }
-
+        /* Main homepage */
         .hero {
+            max-width: 1400px;
+            min-height: 80vh;
+            margin: 0 auto;
+            padding: 80px 8%;
+
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
             align-items: center;
             gap: 70px;
         }
 
-        .subtitle {
-            color: #999999;
-            font-size: 12px;
-            letter-spacing: 3px;
-            margin-bottom: 28px;
+        /* Left side text */
+        .hero-text {
+            max-width: 700px;
         }
 
-        h1 {
-            font-size: clamp(42px, 5vw, 72px);
-            font-weight: 500;
-            line-height: 1.15;
-            letter-spacing: -2px;
+        .eyebrow {
+            color: #999999;
+            font-size: 16px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
             margin-bottom: 30px;
         }
 
-        .description {
-            color: #aaaaaa;
-            font-size: 16px;
-            line-height: 1.9;
-            max-width: 500px;
+        h1 {
+            font-size: clamp(56px, 7vw, 96px);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -3px;
+            margin-bottom: 35px;
         }
 
-        /* Photo placeholder */
-        .photo-container {
+        h1 span {
+            color: #999999;
+        }
+
+        .description {
+            color: #b5b5b5;
+            font-size: 22px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        .small-text {
+            color: #777777;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* Right side photo */
+        .hero-image {
             width: 100%;
-            max-width: 420px;
+            max-width: 450px;
             justify-self: end;
         }
 
-        .photo-placeholder {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            background-color: #171717;
-            border: 1px solid #333333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #777777;
-            font-size: 14px;
-            letter-spacing: 1px;
-        }
-
-        .photo-container img {
+        .hero-image img {
             display: block;
             width: 100%;
-            aspect-ratio: 3 / 4;
+            height: 580px;
             object-fit: cover;
-            border-radius: 3px;
+            object-position: center;
+            border: 1px solid #333333;
         }
 
-        /* Footer */
-        footer {
-            padding: 25px 8%;
-            border-top: 1px solid #292929;
+        /* Bottom line */
+        .footer {
+            padding: 30px 8%;
+            border-top: 1px solid #252525;
             color: #777777;
-            font-size: 12px;
-            letter-spacing: 1px;
+            font-size: 15px;
+            text-align: center;
         }
 
         /* Mobile layout */
-        @media (max-width: 700px) {
+        @media (max-width: 768px) {
+
             nav {
-                padding: 22px 6%;
-                flex-wrap: wrap;
-                gap: 20px;
+                justify-content: center;
+                padding: 25px 10px;
             }
 
-            .nav-links {
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-
-            main {
-                padding: 65px 6%;
+            nav a {
+                margin: 0 12px;
+                font-size: 15px;
             }
 
             .hero {
                 grid-template-columns: 1fr;
-                gap: 40px;
+                gap: 45px;
+                padding: 60px 8%;
+                min-height: auto;
+            }
+
+            .hero-text {
+                order: 1;
+            }
+
+            .hero-image {
+                order: 2;
+                justify-self: center;
+                max-width: 400px;
+            }
+
+            .hero-image img {
+                height: 450px;
             }
 
             h1 {
-                font-size: 46px;
-                letter-spacing: -1px;
+                font-size: clamp(48px, 10vw, 68px);
+                letter-spacing: -2px;
             }
 
-            .photo-container {
-                max-width: 100%;
-                justify-self: start;
+            .description {
+                font-size: 19px;
             }
 
-            .photo-placeholder,
-            .photo-container img {
-                aspect-ratio: 4 / 3;
+            .eyebrow {
+                font-size: 13px;
+            }
+
+            .small-text {
+                font-size: 15px;
             }
         }
     </style>
@@ -173,66 +183,53 @@
 
     <!-- Navigation -->
     <nav>
-        <div class="logo">NINGWEI.</div>
-
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="reflections.html">Weekly Reflections</a>
-        </div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="reflections.html">Weekly Reflections</a>
     </nav>
 
     <!-- Homepage -->
-    <main>
+    <main class="hero">
 
-        <section class="hero">
+        <!-- Left side: Title and introduction -->
+        <div class="hero-text">
 
-            <!-- Title and introduction -->
-            <div class="hero-content">
+            <p class="eyebrow">My Learning Journey</p>
 
-                <p class="subtitle">
-                    MY LEARNING JOURNEY · 2026
-                </p>
+            <h1>
+                My Reflection<br>
+                <span>Journal</span>
+            </h1>
 
-                <h1>
-                    My Personal<br>
-                    Reflection<br>
-                    Journal
-                </h1>
+            <p class="description">
+                A personal journal documenting my learning journey
+                throughout this course.
 
-                <p class="description">
-                    This personal journal documents what I learn
-                    each week in class, the ideas I discover,
-                    and my reflections on each learning experience.
+                Each week, I explore what I have learned,
+                reflect on my experiences, and consider how
+                my understanding has developed.
+            </p>
 
-                    <br><br>
+            <p class="small-text">
+                Learning, reflecting, and growing — one week at a time.
+            </p>
 
-                    Through writing and reflecting, I hope to
-                    develop a deeper understanding of my learning
-                    journey and continue to grow.
-                </p>
+        </div>
 
-            </div>
+        <!-- Right side: Personal photograph -->
+        <div class="hero-image">
 
-            <!-- Personal photo -->
-            <div class="photo-container">
+            <img src="profile.jpg.jpg"
+                 alt="A photograph from my personal collection">
 
-                <img
-    src="profile.jpg.jpg"
-    alt="My personal photograph"
->
-
-            </div>
-
-        </section>
+        </div>
 
     </main>
 
     <!-- Footer -->
-    <footer>
-        <p>COMM5780 · MY PERSONAL REFLECTION JOURNAL</p>
+    <footer class="footer">
+        My Reflection Journal · 2026
     </footer>
 
 </body>
-
 </html>
