@@ -1,10 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Reflection Diary</title>
+
+    <title>My Personal Reflection Journal</title>
 
     <style>
         * {
@@ -14,10 +16,10 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f7f4;
-            color: #333;
-            line-height: 1.8;
+            background-color: #080808;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
         }
 
         /* Navigation */
@@ -25,135 +27,143 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
-            background-color: #ffffff;
-            border-bottom: 1px solid #eeeeee;
+            padding: 28px 8%;
+            border-bottom: 1px solid #292929;
         }
 
-        nav h2 {
-            color: #5b6d5b;
-            font-size: 22px;
+        .logo {
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 2px;
         }
 
-        nav a {
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #aaaaaa;
             text-decoration: none;
-            color: #555;
-            margin-left: 20px;
             font-size: 14px;
+            transition: color 0.3s;
         }
 
-        nav a:hover {
-            color: #8a9b83;
+        .nav-links a:hover {
+            color: #ffffff;
         }
 
-        /* Hero section */
+        /* Homepage */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 8%;
+        }
+
         .hero {
-            text-align: center;
-            padding: 100px 20px;
-            background-color: #e8ede5;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 70px;
         }
 
-        .hero h1 {
-            font-size: 48px;
-            color: #435543;
-            margin-bottom: 20px;
+        .subtitle {
+            color: #999999;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
         }
 
-        .hero p {
-            font-size: 18px;
-            color: #606b60;
-            max-width: 600px;
-            margin: auto;
+        h1 {
+            font-size: clamp(42px, 5vw, 72px);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
         }
 
-        .hero button {
-            margin-top: 30px;
-            padding: 12px 28px;
-            background-color: #5b6d5b;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 15px;
+        .description {
+            color: #aaaaaa;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 500px;
         }
 
-        .hero button:hover {
-            background-color: #435543;
+        /* Photo placeholder */
+        .photo-container {
+            width: 100%;
+            max-width: 420px;
+            justify-self: end;
         }
 
-        /* Main content */
-        .container {
-            max-width: 900px;
-            margin: 60px auto;
-            padding: 0 25px;
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background-color: #171717;
+            border: 1px solid #333333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777777;
+            font-size: 14px;
+            letter-spacing: 1px;
         }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 35px;
-            color: #435543;
-            font-size: 30px;
-        }
-
-        .card {
-            background-color: white;
-            padding: 30px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
-        }
-
-        .card h3 {
-            color: #5b6d5b;
-            margin-bottom: 15px;
-            font-size: 22px;
-        }
-
-        .card p {
-            color: #666;
-        }
-
-        .quote {
-            background-color: #e8ede5;
-            padding: 30px;
-            text-align: center;
-            border-radius: 12px;
-            margin: 50px 0;
-            font-style: italic;
-            color: #435543;
-            font-size: 20px;
+        .photo-container img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 3px;
         }
 
         /* Footer */
         footer {
-            text-align: center;
-            padding: 30px;
-            background-color: #435543;
-            color: white;
-            font-size: 14px;
+            padding: 25px 8%;
+            border-top: 1px solid #292929;
+            color: #777777;
+            font-size: 12px;
+            letter-spacing: 1px;
         }
 
         /* Mobile layout */
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
             nav {
-                flex-direction: column;
-                gap: 12px;
+                padding: 22px 6%;
+                flex-wrap: wrap;
+                gap: 20px;
             }
 
-            nav a {
-                margin: 0 8px;
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            main {
+                padding: 65px 6%;
             }
 
             .hero {
-                padding: 70px 20px;
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
 
-            .hero h1 {
-                font-size: 34px;
+            h1 {
+                font-size: 46px;
+                letter-spacing: -1px;
             }
 
-            .card {
-                padding: 22px;
+            .photo-container {
+                max-width: 100%;
+                justify-self: start;
+            }
+
+            .photo-placeholder,
+            .photo-container img {
+                aspect-ratio: 4 / 3;
             }
         }
     </style>
@@ -163,164 +173,66 @@
 
     <!-- Navigation -->
     <nav>
-        <h2>My Reflection Diary</h2>
+        <div class="logo">NINGWEI.</div>
 
-        <div>
-            <a href="#about">About</a>
-            <a href="#learning">Learning</a>
-            <a href="#reflection">Reflection</a>
-            <a href="#future">Future</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="reflections.html">Weekly Reflections</a>
         </div>
     </nav>
 
     <!-- Homepage -->
-    <section class="hero">
-        <h1>My Learning Journey</h1>
+    <main>
 
-        <p>
-            Welcome to my personal reflection website.
-            This is a space where I document my learning,
-            experiences and personal growth.
-        </p>
+        <section class="hero">
 
-        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
-            Explore My Reflection
-        </button>
-    </section>
+            <!-- Title and introduction -->
+            <div class="hero-content">
 
-    <!-- About -->
-    <section class="container" id="about">
-        <h2 class="section-title">About This Reflection</h2>
+                <p class="subtitle">
+                    MY LEARNING JOURNEY · 2026
+                </p>
 
-        <div class="card">
-            <h3>My Learning Experience</h3>
+                <h1>
+                    My Personal<br>
+                    Reflection<br>
+                    Journal
+                </h1>
 
-            <p>
-                This website is created as part of my COMM5780
-                coursework. It provides an opportunity for me
-                to reflect on what I have learned during the
-                workshop and how the experience has influenced
-                my understanding of digital media and
-                communication.
-            </p>
+                <p class="description">
+                    This personal journal documents what I learn
+                    each week in class, the ideas I discover,
+                    and my reflections on each learning experience.
 
-            <p>
-                Through this reflection, I hope to identify
-                my strengths, recognise areas for improvement,
-                and think about how I can apply my learning
-                in the future.
-            </p>
-        </div>
-    </section>
+                    <br><br>
 
-    <!-- Learning -->
-    <section class="container" id="learning">
-        <h2 class="section-title">What I Learned</h2>
+                    Through writing and reflecting, I hope to
+                    develop a deeper understanding of my learning
+                    journey and continue to grow.
+                </p>
 
-        <div class="card">
-            <h3>New Knowledge and Skills</h3>
+            </div>
 
-            <p>
-                During this workshop, I learned about
-                [write what you learned in this lesson].
-                One important thing I discovered was
-                [describe an important idea or skill].
-            </p>
+            <!-- Personal photo -->
+            <div class="photo-container">
 
-            <p>
-                This experience helped me develop a better
-                understanding of the subject and encouraged
-                me to explore new ideas.
-            </p>
-        </div>
+                <!-- Your photo will appear here -->
+                <div class="photo-placeholder">
+                    YOUR PHOTO
+                </div>
 
-        <div class="card">
-            <h3>My Most Valuable Learning</h3>
+            </div>
 
-            <p>
-                The most valuable part of this workshop
-                was [describe your most meaningful learning
-                experience].
-                
-                I found this particularly interesting because
-                [explain why it was meaningful to you].
-            </p>
-        </div>
-    </section>
+        </section>
 
-    <!-- Reflection -->
-    <section class="container" id="reflection">
-        <h2 class="section-title">My Reflection</h2>
-
-        <div class="card">
-            <h3>Challenges and Difficulties</h3>
-
-            <p>
-                During the learning process, I encountered
-                some challenges, especially
-                [describe a difficulty you experienced].
-                
-                At first, I found it difficult because
-                [explain why].
-            </p>
-
-            <p>
-                However, I tried to overcome this challenge
-                by [describe what you did].
-                
-                This experience taught me the importance
-                of patience, practice and independent learning.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>What I Would Do Differently</h3>
-
-            <p>
-                Looking back on this workshop, I think I could
-                improve my learning by
-                [describe what you would change].
-                
-                In the future, I would like to spend more time
-                practising and asking questions when I need help.
-            </p>
-        </div>
-    </section>
-
-    <!-- Future -->
-    <section class="container" id="future">
-        <h2 class="section-title">My Future Goals</h2>
-
-        <div class="card">
-            <h3>Moving Forward</h3>
-
-            <p>
-                After this workshop, I hope to continue
-                developing my knowledge and skills in
-                [write your future learning goal].
-                
-                I would also like to apply what I have learned
-                to future projects and academic work.
-            </p>
-
-            <p>
-                This reflection has reminded me that learning
-                is an ongoing process. Every new experience
-                provides an opportunity to grow and improve.
-            </p>
-        </div>
-
-        <div class="quote">
-            "Learning is a journey of continuous reflection
-            and personal growth."
-        </div>
-    </section>
+    </main>
 
     <!-- Footer -->
     <footer>
-        <p>My Reflection Diary | COMM5780</p>
-        <p>Created by Ningwei Yan</p>
+        <p>COMM5780 · MY PERSONAL REFLECTION JOURNAL</p>
     </footer>
 
 </body>
+
 </html>
