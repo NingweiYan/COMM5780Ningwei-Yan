@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Week 3 - Web Scraping | Ningwei Yan</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            border-bottom: 1px solid #333333;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #999999;
+        }
+
+        nav a.active {
+            border-bottom: 1px solid #ffffff;
+            padding-bottom: 8px;
+        }
+
+        /* Main content */
+
+        main {
+            max-width: 1300px;
+            margin: auto;
+            padding: 60px 8% 80px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #aaaaaa;
+            text-decoration: none;
+            font-size: 17px;
+            margin-bottom: 60px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .week-label {
+            font-size: 18px;
+            letter-spacing: 6px;
+            color: #999999;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 80px;
+            font-weight: bold;
+            letter-spacing: -3px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            color: #aaaaaa;
+            margin-bottom: 45px;
+        }
+
+        .line {
+            width: 100%;
+            height: 1px;
+            background-color: #444444;
+            margin-bottom: 45px;
+        }
+
+        /* Reflection text */
+
+        .reflection-content {
+            max-width: 1050px;
+        }
+
+        .reflection-content p {
+            font-size: 23px;
+            line-height: 1.9;
+            color: #dddddd;
+            margin-bottom: 35px;
+        }
+
+        /* Bottom navigation */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #444444;
+            margin-top: 65px;
+            padding-top: 35px;
+            gap: 30px;
+        }
+
+        .page-navigation a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        .page-navigation a:hover {
+            color: #999999;
+        }
+
+        .navigation-label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #999999;
+            margin-bottom: 10px;
+        }
+
+        .next-page {
+            text-align: right;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333333;
+            color: #888888;
+            font-size: 14px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 25px;
+                padding: 25px 5%;
+            }
+
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 16px;
+            }
+
+            main {
+                padding: 40px 6%;
+            }
+
+            .back-link {
+                margin-bottom: 40px;
+            }
+
+            h1 {
+                font-size: 48px;
+                letter-spacing: -1px;
+            }
+
+            .subtitle {
+                font-size: 21px;
+            }
+
+            .reflection-content p {
+                font-size: 19px;
+                line-height: 1.8;
+            }
+
+            .page-navigation a {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">MY JOURNAL</div>
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="about.html">About Me</a>
+            </li>
+
+            <li>
+                <a href="reflections.html" class="active">
+                    Reflections
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Main content -->
+
+    <main>
+
+        <a href="reflections.html" class="back-link">
+            ← Back to Weekly Reflections
+        </a>
+
+        <div class="week-label">
+            WEEK 03
+        </div>
+
+        <h1>Web Scraping.</h1>
+
+        <p class="subtitle">
+            My Learning &amp; Reflection
+        </p>
+
+        <div class="line"></div>
+
+        <!-- Reflection content -->
+
+        <article class="reflection-content">
+
+            <p>
+                In the workshop in the third week, I learned about web page data crawling and how to collect data from websites. The teacher introduced us to different network information collection tools such as WebScraper.io and Python.
+            </p>
+
+            <p>
+                Before this lesson, I thought that collecting information from the website was to manually copy and paste the content. However, I learned that Web Scraper can automatically collect information such as titles, text and links, and export the data to CSV files.
+            </p>
+
+            <p>
+                I think this method is very interesting. It can help me save time. But in fact, the information may not be completely correct. It still needs to be verified and checked, and not all information can be used at will. Copyright and privacy should also be considered.
+            </p>
+
+        </article>
+
+        <!-- Bottom navigation -->
+
+        <div class="page-navigation">
+
+            <a href="week2.html">
+
+                <span class="navigation-label">
+                    PREVIOUS REFLECTION
+                </span>
+
+                ← Creating Websites
+
+            </a>
+
+            <a href="week4.html" class="next-page">
+
+                <span class="navigation-label">
+                    NEXT REFLECTION
+                </span>
+
+                Data and Power →
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        © 2026 Ningwei Yan
+    </footer>
+
+</body>
+</html>
