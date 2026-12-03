@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Week 5 - Data Visualisation | Ningwei Yan</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            border-bottom: 1px solid #333333;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #999999;
+        }
+
+        nav a.active {
+            border-bottom: 1px solid #ffffff;
+            padding-bottom: 8px;
+        }
+
+        /* Main content */
+
+        main {
+            max-width: 1600px;
+            margin: auto;
+            padding: 60px 8% 80px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #aaaaaa;
+            text-decoration: none;
+            font-size: 17px;
+            margin-bottom: 60px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .week-label {
+            font-size: 18px;
+            letter-spacing: 6px;
+            color: #999999;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 80px;
+            font-weight: bold;
+            letter-spacing: -3px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            color: #aaaaaa;
+            margin-bottom: 45px;
+        }
+
+        .line {
+            width: 100%;
+            height: 1px;
+            background-color: #444444;
+            margin-bottom: 45px;
+        }
+
+        /* Text and image layout */
+
+        .reflection-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .reflection-content p {
+            font-size: 23px;
+            line-height: 1.9;
+            color: #dddddd;
+            margin-bottom: 35px;
+        }
+
+        /* Image on the right */
+
+        .reflection-image {
+            width: 100%;
+            padding-top: 10px;
+        }
+
+        .reflection-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .reflection-image figcaption {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #aaaaaa;
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Bottom navigation */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #444444;
+            margin-top: 65px;
+            padding-top: 35px;
+            gap: 30px;
+        }
+
+        .page-navigation a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        .page-navigation a:hover {
+            color: #999999;
+        }
+
+        .navigation-label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #999999;
+            margin-bottom: 10px;
+        }
+
+        .next-page {
+            text-align: right;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333333;
+            color: #888888;
+            font-size: 14px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 900px) {
+
+            .reflection-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .reflection-image {
+                max-width: 700px;
+                margin: auto;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 25px;
+                padding: 25px 5%;
+            }
+
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 16px;
+            }
+
+            main {
+                padding: 40px 6%;
+            }
+
+            .back-link {
+                margin-bottom: 40px;
+            }
+
+            h1 {
+                font-size: 48px;
+                letter-spacing: -1px;
+            }
+
+            .subtitle {
+                font-size: 21px;
+            }
+
+            .reflection-content p {
+                font-size: 19px;
+                line-height: 1.8;
+            }
+
+            .page-navigation a {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">MY JOURNAL</div>
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="about.html">About Me</a>
+            </li>
+
+            <li>
+                <a href="reflections.html" class="active">
+                    Reflections
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Main content -->
+
+    <main>
+
+        <a href="reflections.html" class="back-link">
+            ← Back to Weekly Reflections
+        </a>
+
+        <div class="week-label">
+            WEEK 05
+        </div>
+
+        <h1>Data Visualisation.</h1>
+
+        <p class="subtitle">
+            My Learning &amp; Reflection
+        </p>
+
+        <div class="line"></div>
+
+        <!-- Reflection and image -->
+
+        <div class="reflection-layout">
+
+            <!-- Left: Reflection text -->
+
+            <article class="reflection-content">
+
+                <p>
+                    In the workshop of the fifth week, we continued to use the data collected in the fourth week and learned how to use Excel to make different types of charts, such as bar charts and pie charts.
+                </p>
+
+                <p>
+                    I made a pie chart to show the difficulties encountered by students in using generative artificial intelligence.
+                </p>
+
+                <p>
+                    Compared with directly viewing the numbers in the spreadsheet, I find that pie charts can make the differences between different categories easier to understand.
+                </p>
+
+                <p>
+                    However, although dependence on AI is the most common problem in our data set, it does not mean that it is the biggest problem facing all college students because of our small number of samples.
+                </p>
+
+                <p>
+                    Through this workshop, I learned that data visualisation is not only about making data look more beautiful, but also about conveying information clearly and accurately. I think this skill will also be helpful for my future digital media projects.
+                </p>
+
+            </article>
+
+            <!-- Right: Pie chart -->
+
+            <figure class="reflection-image">
+
+                <img src="week5-chart.jpeg"
+                     alt="Pie chart showing difficulties encountered by students using generative AI: dependency 40%, academic integrity 30%, and policy uncertainty 30%.">
+
+                <figcaption>
+                    Figure 1. Difficulties encountered when using generative AI (N = 20). Created by me using Excel.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <!-- Bottom navigation -->
+
+        <div class="page-navigation">
+
+            <a href="week4.html">
+
+                <span class="navigation-label">
+                    PREVIOUS REFLECTION
+                </span>
+
+                ← Data and Power
+
+            </a>
+
+            <a href="week6.html" class="next-page">
+
+                <span class="navigation-label">
+                    NEXT REFLECTION
+                </span>
+
+                Identity and Representation →
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        © 2026 Ningwei Yan
+    </footer>
+
+</body>
+</html>
